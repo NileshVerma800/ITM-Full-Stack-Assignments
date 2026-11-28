@@ -26,6 +26,8 @@ This repository contains my **Full Stack Application assignments** completed as 
 - **React Router** – Page routing in React applications
 - **Vite** – Fast build tool and development server for React
 - **REST APIs** – Frontend and backend communication
+- **Fetch API** – Getting data from public APIs (Open Library)
+- **localStorage** – Saving data in the browser
 - **Git & GitHub** – Version control and project management
 
 Additional technologies will be added as the course progresses.
@@ -38,6 +40,7 @@ Additional technologies will be added as the course progresses.
 | --- | --- | --- | --- |
 | [Assignment-01](./Assignment-01) | Student Registration and Result Management System | HTML5, CSS3, JavaScript | Completed |
 | [Assignment-02](./Assignment-02) | PayPal Open Landing Page (React App) | React.js, React Router, Vite, CSS3 | Completed |
+| [Mini-Project](./Mini-Project) | Personal Book Library (BookNest) | React.js, Vite, CSS3, Open Library API | Completed |
 
 ---
 
@@ -55,27 +58,41 @@ Full-Stack-Assignments/
 │   ├── style.css
 │   └── script.js
 │
-└── Assignment-02/
+├── Assignment-02/
+│   ├── README.md
+│   └── paypal/
+│       ├── index.html
+│       ├── package.json
+│       ├── vite.config.js
+│       └── src/
+│           ├── main.jsx
+│           ├── App.jsx
+│           ├── App.css
+│           ├── Auth.css
+│           ├── index.css
+│           ├── data/content.js
+│           └── components/
+│               ├── Navbar.jsx
+│               ├── Home.jsx
+│               ├── Toggle.jsx
+│               ├── Hero.jsx
+│               ├── Signup.jsx
+│               ├── Login.jsx
+│               └── Popup.jsx
+│
+└── Mini-Project/
     ├── README.md
-    └── paypal/
+    ├── screenshots/
+    └── book-library/
         ├── index.html
         ├── package.json
         ├── vite.config.js
         └── src/
             ├── main.jsx
             ├── App.jsx
-            ├── App.css
-            ├── Auth.css
             ├── index.css
-            ├── data/content.js
+            ├── utils/helpers.js
             └── components/
-                ├── Navbar.jsx
-                ├── Home.jsx
-                ├── Toggle.jsx
-                ├── Hero.jsx
-                ├── Signup.jsx
-                ├── Login.jsx
-                └── Popup.jsx
 ```
 
 ---
