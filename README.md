@@ -41,6 +41,7 @@ Additional technologies will be added as the course progresses.
 | [Assignment-01](./Assignment-01) | Student Registration and Result Management System | HTML5, CSS3, JavaScript | Completed |
 | [Assignment-02](./Assignment-02) | PayPal Open Landing Page (React App) | React.js, React Router, Vite, CSS3 | Completed |
 | [Mini-Project](./Mini-Project) | Personal Book Library (BookNest) | React.js, Vite, CSS3, Open Library API | Completed |
+| [Case-Study-28](./Case-Study-28) | ScopeTrap – var, let and const bugs in a flash-sale countdown script | JavaScript, HTML5, CSS3 | Completed |
 
 ---
 
@@ -80,19 +81,30 @@ Full-Stack-Assignments/
 │               ├── Login.jsx
 │               └── Popup.jsx
 │
-└── Mini-Project/
+├── Mini-Project/
+│   ├── README.md
+│   ├── screenshots/
+│   └── book-library/
+│       ├── index.html
+│       ├── package.json
+│       ├── vite.config.js
+│       └── src/
+│           ├── main.jsx
+│           ├── App.jsx
+│           ├── index.css
+│           ├── utils/helpers.js
+│           └── components/
+│
+└── Case-Study-28/
     ├── README.md
-    ├── screenshots/
-    └── book-library/
-        ├── index.html
-        ├── package.json
-        ├── vite.config.js
-        └── src/
-            ├── main.jsx
-            ├── App.jsx
-            ├── index.css
-            ├── utils/helpers.js
-            └── components/
+    ├── index.html
+    ├── buggy.html
+    ├── fixed.html
+    ├── buggy.js
+    ├── fixed.js
+    ├── mirror.js
+    ├── style.css
+    └── screenshots/
 ```
 
 ---

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScopeTrap - Original script (with bugs)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Original script (with bugs)</h1>
+  <h2>Code</h2>
+  <pre>
+console.log(saleName);
+var saleName = "Festive Mega Sale";
+const discount = 40;
+for (var i = 1; i &lt;= 3; i++) {
+ setTimeout(() =&gt; console.log("Slot " + i), 100);
+}
+if (true) { var bonus = 5; let extra = 2; }
+console.log(bonus, extra);
+discount = 50;
+</pre>
+  <h2>Output</h2>
+  <div id="output"></div>
+  <p><a class="button" href="index.html">Back</a></p>
+  <script src="mirror.js"></script>
+  <script src="buggy.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScopeTrap - Corrected script (let and const)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Corrected script (let and const)</h1>
+  <h2>Code</h2>
+  <pre>
+const saleName = "Festive Mega Sale";
+console.log(saleName);
+
+let discount = 40;
+
+for (let i = 1; i &lt;= 3; i++) {
+  setTimeout(() =&gt; console.log("Slot " + i), 100);
+}
+
+let bonus;
+let extra;
+if (true) {
+  bonus = 5;
+  extra = 2;
+}
+
+setTimeout(() =&gt; console.log(bonus, extra), 100);
+
+discount = 50;
+console.log("Discount: " + discount + "%");
+</pre>
+  <h2>Output</h2>
+  <div id="output"></div>
+  <p><a class="button" href="index.html">Back</a></p>
+  <script src="mirror.js"></script>
+  <script src="fixed.js"></script>
+</body>
+</html>
