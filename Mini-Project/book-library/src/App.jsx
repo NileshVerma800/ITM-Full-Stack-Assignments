@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import Featured from './components/Featured'
 import Filters from './components/Filters'
@@ -10,12 +10,26 @@ import BookDetails from './components/BookDetails'
 import { sampleBooks } from './utils/helpers'
 
 const PER_PAGE = 8
+const STORAGE_KEY = 'booknest-books'
+
+const isValidBook = (b) =>
+  b &&
+  typeof b.title === 'string' &&
+  typeof b.author === 'string' &&
+  Array.isArray(b.genres) &&
+  Number(b.pages) > 0
+
+const loadBooks = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    return Array.isArray(saved) ? saved.filter(isValidBook) : sampleBooks
+  } catch {
+    return sampleBooks
+  }
+}
 
 function App() {
-  const [books, setBooks] = useState(() => {
-    const saved = localStorage.getItem('booknest-books')
-    return saved ? JSON.parse(saved) : sampleBooks
-  })
+  const [books, setBooks] = useState(loadBooks)
   const [search, setSearch] = useState('')
   const [genre, setGenre] = useState('All')
   const [status, setStatus] = useState('all')
@@ -25,21 +39,30 @@ function App() {
   const [selected, setSelected] = useState(null)
 
   useEffect(() => {
-    localStorage.setItem('booknest-books', JSON.stringify(books))
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(books))
+    } catch {
+      console.warn('Could not save books to localStorage')
+    }
   }, [books])
 
-  useEffect(() => {
+  const withReset = (setter) => (value) => {
+    setter(value)
     setPage(1)
-  }, [search, genre, status, sort])
+  }
 
   const addBook = (book) => {
     const time = Date.now()
-    setBooks([{ ...book, id: time, addedAt: time, updatedAt: time }, ...books])
+    setBooks((prev) => [
+      { ...book, id: time, addedAt: time, updatedAt: time },
+      ...prev,
+    ])
+    setPage(1)
   }
 
   const updateBook = (id, changes) => {
-    setBooks(
-      books.map((b) =>
+    setBooks((prev) =>
+      prev.map((b) =>
         b.id === id ? { ...b, ...changes, updatedAt: Date.now() } : b
       )
     )
@@ -47,6 +70,7 @@ function App() {
 
   const toggleRead = (id) => {
     const book = books.find((b) => b.id === id)
+    if (!book) return
     if (book.status === 'finished') {
       updateBook(id, { status: 'toread', pagesRead: 0 })
     } else {
@@ -55,29 +79,34 @@ function App() {
   }
 
   const removeBook = (id) => {
-    setBooks(books.filter((b) => b.id !== id))
+    setBooks((prev) => prev.filter((b) => b.id !== id))
     setSelected(null)
+    const left = filtered.filter((b) => b.id !== id).length
+    setPage((p) => Math.min(p, Math.max(1, Math.ceil(left / PER_PAGE))))
   }
 
-  const filtered = useMemo(() => {
-    const text = search.toLowerCase()
-    const list = books.filter(
+  const text = search.trim().toLowerCase()
+  const filtered = books
+    .filter(
       (b) =>
         (b.title.toLowerCase().includes(text) ||
           b.author.toLowerCase().includes(text)) &&
         (genre === 'All' || b.genres.includes(genre)) &&
         (status === 'all' || b.status === status)
     )
-    return [...list].sort((a, b) => {
+    .sort((a, b) => {
       if (sort === 'title') return a.title.localeCompare(b.title)
       if (sort === 'rating') return b.rating - a.rating
       if (sort === 'author') return a.author.localeCompare(b.author)
       return b.addedAt - a.addedAt
     })
-  }, [books, search, genre, status, sort])
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE))
-  const pageBooks = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE)
+  const currentPage = Math.min(page, totalPages)
+  const pageBooks = filtered.slice(
+    (currentPage - 1) * PER_PAGE,
+    currentPage * PER_PAGE
+  )
   const reading = books.filter((b) => b.status === 'reading')
   const selectedBook = books.find((b) => b.id === selected)
 
@@ -91,7 +120,7 @@ function App() {
     <>
       <Navbar
         search={search}
-        setSearch={setSearch}
+        setSearch={withReset(setSearch)}
         stats={stats}
         onAdd={() => setShowAdd(true)}
       />
@@ -108,11 +137,11 @@ function App() {
 
             <Filters
               genre={genre}
-              setGenre={setGenre}
+              setGenre={withReset(setGenre)}
               status={status}
-              setStatus={setStatus}
+              setStatus={withReset(setStatus)}
               sort={sort}
-              setSort={setSort}
+              setSort={withReset(setSort)}
             />
 
             <BookGrid
@@ -121,7 +150,7 @@ function App() {
               onOpen={setSelected}
             />
 
-            <Pagination page={page} total={totalPages} setPage={setPage} />
+            <Pagination page={currentPage} total={totalPages} setPage={setPage} />
           </section>
 
           <aside>
